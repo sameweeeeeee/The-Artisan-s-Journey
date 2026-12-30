@@ -1,0 +1,14 @@
+# RenPyWeb progressive download rules - first match applies
+# '+' = progressive download, '-' = keep in game.zip (default)
+# See https://www.renpy.org/doc/html/build.html#classifying-and-ignoring-files for matching
+#
+# +/- type path
+# Progressive download breaks when the site isn't hosted at the domain
+# root (e.g. /dev/game_files/) -- the runtime's on-demand fetch URLs
+# aren't subpath-aware, so a missing progressive asset 404s and crashes
+# the whole game. Assets are still small placeholders, so bundling
+# everything upfront costs little and works everywhere the site is
+# hosted.
+- image game/**
+- music game/audio/**
+- voice game/voice/**
